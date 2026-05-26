@@ -1,0 +1,4 @@
+interface:
+  display_name: "Global Memory"
+  short_description: "Memoria persistente global para projetos Codex."
+  default_prompt: "Use global-memory para inicializar, consultar ou atualizar memoria persistente entre projetos."
