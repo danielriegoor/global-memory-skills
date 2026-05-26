@@ -13,7 +13,7 @@ if ([string]::IsNullOrWhiteSpace($Query)) {
     throw "Query is required."
 }
 
-$pattern = "(?i)(access[_-]?token|api[_-]?key|secret|password|private\s+key|service[_-]?role|database[_-]?url|webhook[_-]?token|cookie|bearer\s+[a-z0-9._-]+|\.env)"
+$pattern = "(?i)(access[_-]?token|api[_-]?key|\btoken\b|secret|password|private\s+key|service[_-]?role|database[_-]?url|webhook[_-]?token|cookie|bearer\s+[a-z0-9._-]+|\.env)"
 if ($Query -match $pattern) {
     throw "Refusing to search for sensitive-looking content."
 }

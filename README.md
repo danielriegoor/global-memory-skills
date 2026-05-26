@@ -1,6 +1,6 @@
 # Global Memory Skills
 
-Reusable Codex skill for global, user-level project memory.
+Reusable Codex skill for global, user-level project memory with automated project brain setup.
 
 ## Install
 
@@ -8,6 +8,12 @@ Install the `global-memory` skill for Codex:
 
 ```bash
 npx skills add https://github.com/danielriegoor/global-memory-skills --skill global-memory -a codex -g
+```
+
+Install the v2.0.0 tag explicitly:
+
+```bash
+npx skills add https://github.com/danielriegoor/global-memory-skills/tree/v2.0.0/skills/global-memory -a codex -g
 ```
 
 List available skills in this repo:
@@ -21,12 +27,21 @@ npx skills add https://github.com/danielriegoor/global-memory-skills --list
 `global-memory` helps Codex manage a neutral cross-project memory architecture:
 
 - project cards under the user's Codex memory folder;
-- session summaries captured manually;
+- automatic project brain creation under `docs/`;
+- Graphify detection, graph build, global graph merge, and hooks;
+- Obsidian detection and minimal vault creation;
+- safe Git post-commit session summaries;
 - durable decisions promoted explicitly;
-- Graphify and Obsidian as optional project context layers;
 - repository-local docs and instructions as the source of truth.
 
-It is intentionally manual in v1. It does not install hooks or capture secrets automatically.
+Recommended onboarding:
+
+```powershell
+.\skills\global-memory\scripts\init-project-brain.ps1 -ProjectPath "<path>" -Slug "<slug>" -DryRun
+.\skills\global-memory\scripts\init-project-brain.ps1 -ProjectPath "<path>" -Slug "<slug>" -InstallMissingTools -BuildGraph -InstallAutomation
+```
+
+Auto capture stores metadata only. It does not store patches, diffs, secrets, or raw credentials.
 
 ## Safety
 

@@ -25,7 +25,7 @@ function New-Slug {
 function Assert-NoSensitiveText {
     param([string]$Text, [string]$Field)
     if ([string]::IsNullOrWhiteSpace($Text)) { return }
-    $pattern = "(?i)(access[_-]?token|api[_-]?key|secret|password|private\s+key|service[_-]?role|database[_-]?url|webhook[_-]?token|cookie|bearer\s+[a-z0-9._-]+|\.env)"
+    $pattern = "(?i)(access[_-]?token|api[_-]?key|\btoken\b|secret|password|private\s+key|service[_-]?role|database[_-]?url|webhook[_-]?token|cookie|bearer\s+[a-z0-9._-]+|\.env)"
     if ($Text -match $pattern) {
         throw "Refusing to write sensitive-looking content from field '$Field'."
     }

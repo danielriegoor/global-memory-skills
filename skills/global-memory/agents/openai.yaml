@@ -1,4 +1,4 @@
 interface:
   display_name: "Global Memory"
-  short_description: "Memoria persistente global para projetos Codex."
-  default_prompt: "Use global-memory para inicializar, consultar ou atualizar memoria persistente entre projetos."
+  short_description: "Memoria global com Graphify, Obsidian e captura segura."
+  default_prompt: "Use global-memory para criar brain de projeto, consultar memoria global, instalar Graphify/Obsidian ou configurar captura segura."

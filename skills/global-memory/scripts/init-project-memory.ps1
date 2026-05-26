@@ -5,6 +5,7 @@ param(
 
     [string]$Slug,
     [string]$ProjectName,
+    [string]$MemoryRoot = "$env:USERPROFILE\.codex\memories\global-memory",
     [switch]$DryRun
 )
 
@@ -30,10 +31,10 @@ function Test-RelativePath {
     return (Test-Path -LiteralPath (Join-Path $Base $Child))
 }
 
-$memoryRoot = Join-Path $env:USERPROFILE ".codex\memories\global-memory"
-$skillRoot = Join-Path $env:USERPROFILE ".codex\skills\global-memory"
+$scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+$skillRoot = Split-Path -Parent $scriptRoot
 $templatePath = Join-Path $skillRoot "templates\project-memory.md"
-$projectsRoot = Join-Path $memoryRoot "projects"
+$projectsRoot = Join-Path $MemoryRoot "projects"
 $indexPath = Join-Path $projectsRoot "index.md"
 
 $fullProjectPath = [System.IO.Path]::GetFullPath($ProjectPath)
